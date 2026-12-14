@@ -263,7 +263,7 @@ plot.normalized <- function(evt, sample, symbol, exons, depth, outDir="out", sha
 		} else if(length(obs.chrom) == 1L) {
 			# Limit annotation to observed chromosome
 			chrom <- obs.chrom
-			gene <- gene[ gene$chrom == chrom ,]
+			gene <- gene[ as.character(gene$chrom) == as.character(chrom) ,]
 		} else {
 			stop("Observed annotated junctions on multiple chromosomes for ", symbol)
 		}
