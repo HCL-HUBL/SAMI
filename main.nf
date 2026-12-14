@@ -244,7 +244,7 @@ workflow {
 	
 	if(params.prefilter > 0) {
 		// Depth profile of STAR first pass
-		sort_pass1(star_pass1.out.BAM_DNA)
+		sort_pass1(star_pass1.out.BAM_DNA, false)
 		depth_pass1(sort_pass1.out.BAM)
 		
 		// Filter gaps from STAR first pass
@@ -357,7 +357,7 @@ workflow {
 	markduplicates(BAM)
 
 	// Genomically sort and index
-	sort_pass2(markduplicates.out.BAM)
+	sort_pass2(markduplicates.out.BAM, true)
 
 	// Prepare GTF files for preprocessing
 	if(params.targetGTF == '') {

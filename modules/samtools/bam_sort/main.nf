@@ -4,10 +4,11 @@ process bam_sort {
 	cpus 4
 	time { 1.hour * task.attempt }
 	memory { 4.GB * task.attempt }
-	publishDir "${params.output}/BAM", mode: params.publish
+	publishDir "${params.output}/BAM", mode: params.publish, enabled: "$publish"
 
 	input:
 	tuple val(sample), val(type), path(BAM)
+	val(publish)
 
 	output:
 	tuple val(sample), val(type), path("${BAM.getBaseName()}.sort.bam"), path("${BAM.getBaseName()}.sort.bai"), emit: BAM
