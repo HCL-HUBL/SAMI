@@ -2,7 +2,7 @@ process merge_filterbam {
 	tag "$sample"
 
 	cpus 2
-	time { 1.hour * task.attempt }
+	time { 2.hour + 2.hour * task.attempt }
 	memory { 20.GB + 5.GB * task.attempt }
 
 	input:

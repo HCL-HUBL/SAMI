@@ -2,7 +2,7 @@ process markduplicates {
 	tag "$sample"
 
 	cpus 1
-	time { 30.minute * task.attempt }
+	time { 1.hour + 1.hour * task.attempt }
 	memory { 5.GB * task.attempt }
 
 	input:

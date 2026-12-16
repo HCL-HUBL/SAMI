@@ -2,7 +2,7 @@ process featurecounts {
 	tag "$sample"
 
 	cpus 2
-	time { 1.hour * task.attempt }
+	time { 20.minute * task.attempt }
 	memory { 1.GB * task.attempt }
 
 	input:

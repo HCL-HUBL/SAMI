@@ -2,7 +2,7 @@ process secondary {
 	tag "$sample"
 
 	cpus 1
-	time { 1.hour * task.attempt }
+	time { 30.minute * task.attempt }
 	memory { 500.MB * task.attempt }
 
 	input:

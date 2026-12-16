@@ -2,7 +2,7 @@ process adapterremoval {
 	tag "$pair"
 
 	cpus 2
-	time { 10.minute * task.attempt }
+	time { 30.minute * task.attempt }
 	memory { 2.GB * task.attempt }
 
 	input:

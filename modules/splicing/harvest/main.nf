@@ -1,6 +1,6 @@
 process splicing_harvest {
 	cpus 1
-	time { 15.minute * task.attempt }
+	time { 5.hour + 5.hour * task.attempt }
 	memory { 1.GB * task.attempt }
 
 	input:

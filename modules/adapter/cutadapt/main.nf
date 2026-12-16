@@ -2,7 +2,7 @@ process cutadapt {
 	tag "$pair"
 
 	cpus 2
-	time { 20.minute * task.attempt }
+	time { 30.minute + 30.minute * task.attempt }
 	memory { 2.GB * task.attempt }
 
 	input:

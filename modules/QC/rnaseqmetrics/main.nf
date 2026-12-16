@@ -1,6 +1,6 @@
 process rrna_interval {
 	cpus 1
-	time { 15.minute * task.attempt }
+	time { 5.minute * task.attempt }
 	memory { 500.MB * task.attempt }
 	storeDir params.store
 
@@ -25,7 +25,7 @@ process rrna_interval {
 
 process refflat {
 	cpus 1
-	time { 15.minute * task.attempt }
+	time { 5.minute * task.attempt }
 	memory { 4.GB * task.attempt }
 	storeDir params.store
 
@@ -43,7 +43,7 @@ process rnaseqmetrics {
 	tag "$sample"
 
 	cpus 1
-	time = { 1.hour * task.attempt }
+	time = { 2.hour + 2.hour * task.attempt }
 	memory = { 4.GB * task.attempt }
 
 	input:

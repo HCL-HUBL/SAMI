@@ -2,7 +2,7 @@ process umi_consensus{
 	tag "$sample"
 
 	cpus 6
-	time { 1.hour * task.attempt }
+	time { 2.hour + 1.hour * task.attempt }
 	memory { 5.GB + 5.GB * task.attempt }
 
 	input:

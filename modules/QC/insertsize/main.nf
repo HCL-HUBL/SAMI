@@ -2,7 +2,7 @@ process insertsize {
 	tag "$sample"
 
 	cpus 1
-	time { 10.minute * task.attempt }
+	time { 5.minute * task.attempt }
 	memory { 500.MB * task.attempt }
 
 	when:

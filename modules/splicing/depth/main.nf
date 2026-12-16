@@ -1,6 +1,6 @@
 process splicing_depth {
 	cpus { chunks }
-	time { 15.minute * task.attempt }
+	time { 30.minute + 30.minute * task.attempt }
 	memory { 2.GB + 1.GB * task.attempt }
 
 	input:

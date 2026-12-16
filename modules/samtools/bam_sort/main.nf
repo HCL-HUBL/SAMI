@@ -2,7 +2,7 @@ process bam_sort {
 	tag "$sample"
 
 	cpus 4
-	time { 1.hour * task.attempt }
+	time { 30.minute + 30.minute * task.attempt }
 	memory { 4.GB * task.attempt }
 	publishDir "${params.output}/BAM", mode: params.publish, enabled: "$publish"
 

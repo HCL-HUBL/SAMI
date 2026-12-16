@@ -1,6 +1,6 @@
 process multiqc {
 	cpus 1
-	time { 20.minute * task.attempt }
+	time { 5.minute * task.attempt }
 	memory { 4.GB * task.attempt }
 	publishDir "${params.output}/QC", mode: params.publish
 

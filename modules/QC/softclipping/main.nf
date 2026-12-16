@@ -2,7 +2,7 @@ process softclipping {
 	tag "$sample"
 
 	cpus 1
-	time { 30.minute * task.attempt }
+	time { 30.minute + 30.minute * task.attempt }
 	memory { 1.GB * task.attempt }
 
 	input:

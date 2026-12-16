@@ -1,6 +1,6 @@
 process splicing_filter {
 	cpus 10
-	time { 30.minute * task.attempt }
+	time { 2.hour + 2.hour * task.attempt }
 	memory { 10.GB + 5.GB * task.attempt }
 	publishDir "${params.output}/splicing", mode: params.publish
 

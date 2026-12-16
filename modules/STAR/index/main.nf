@@ -1,6 +1,6 @@
 process star_index {
 	cpus 10
-	time { 2.hour * task.attempt }
+	time { 1.hour * task.attempt }
 	memory { 40.GB + 10.GB * task.attempt }
 	storeDir params.store
 

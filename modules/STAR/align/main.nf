@@ -1,8 +1,8 @@
 process star_align {
 	tag "$sample"
 
-	cpus 5
-	time { 1.hour * task.attempt }
+	cpus 8
+	time { 4.hour + 4.hour * task.attempt }
 	memory { 30.GB + 10.GB * task.attempt }
 
 	input:
