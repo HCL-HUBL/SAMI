@@ -3,7 +3,7 @@ process softclipping {
 
 	cpus 1
 	time { 30.minute + 30.minute * task.attempt }
-	memory { 1.GB * task.attempt }
+	memory { 1.GB + 2.GB * task.attempt }
 
 	input:
 	tuple val(sample), val(type), path(BAM), path(BAI)

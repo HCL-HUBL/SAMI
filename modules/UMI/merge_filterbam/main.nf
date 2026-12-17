@@ -3,7 +3,7 @@ process merge_filterbam {
 
 	cpus 2
 	time { 2.hour + 2.hour * task.attempt }
-	memory { 20.GB + 5.GB * task.attempt }
+	memory { 20.GB + 10.GB * task.attempt }
 
 	input:
 	tuple val(sample), val(type), path("mapped.bam"), path("unmapped.bam"), path("pass1.bam")
